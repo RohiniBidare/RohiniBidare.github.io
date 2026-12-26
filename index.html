@@ -1,1 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohini Niranjan Bidare | AI/ML Engineer & Researcher</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #1a2234;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    header {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.35rem;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      margin-bottom: 0.75rem;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-top: 0.25rem;
+      line-height: 1.35;
+    }
+
+    .card p, .card ul {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+      margin: 0.65rem 0 1rem;
+    }
+
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-highlight {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-links {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Publications */
+    .pub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .pub-venue {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .pub-item h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pub-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Timeline (Experience & Education) */
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item ul {
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .timeline-item li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 1rem;
+    }
+
+    .skill-group strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+      color: #e5e7eb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 3.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Rohini<span>.AI</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <header>
+      <div class="badge">Open to AI/ML Engineer & Research Roles</div>
+      <h1>Rohini Niranjan Bidare</h1>
+      <p class="subtitle">
+        AI/ML Engineer pursuing an M.Tech in Computer Science (AI), experienced in end-to-end ML pipelines,
+        LLM/transformer fine-tuning, and low-latency NLP &amp; computer vision models. Published IEEE researcher
+        and Government of India copyright holder [0.1.2].
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="mailto:bidarerohini14@gmail.com" class="btn">Email Me</a>
+        <!-- Replace href with your uploaded resume PDF filename, e.g., Rohini_Bidare_Resume.pdf -->
+        <a href="Rohini_Bidare_Resume.pdf" target="_blank" class="btn">Download Resume (PDF)</a>
+      </div>
+    </header>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Featured AI/ML Projects</h2>
+      <div class="grid">
+
+        <!-- Project 1 -->
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <span class="card-tag">NLP &bull; Model Optimization &bull; Live App</span>
+              <h3>YouTube Kannada–English Comment Toxicity Classifier</h3>
+            </div>
+            <ul>
+              <li>Deployed a live moderation pipeline for code-mixed comments on Hugging Face Spaces (ZeroGPU) [0.1.2].</li>
+              <li>Reduced cross-dataset prior shift from <span class="metric-highlight">62.3% to 20.6%</span> via threshold tuning (0.98), reaching 68.85% accuracy without retraining [0.1.2].</li>
+              <li>Cut checkpoint size by <span class="metric-highlight">73.4%</span> using INT8 quantization (<span class="metric-highlight">14.2 ms</span> GPU latency); 3-tier Human-in-the-Loop triage cut manual auditing time by <span class="metric-highlight">71.8%</span> [0.1.2].</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">PyTorch</span>
+              <span class="tag">IndicBERTv2</span>
+              <span class="tag">INT8 Quantization</span>
+              <span class="tag">Hugging Face Spaces</span>
+              <span class="tag">YouTube Data API v3</span>
+            </div>
+            <div class="card-links">
+              <!-- Replace # with your Hugging Face Space URL -->
+              <a href="#" target="_blank" rel="noopener">Live Demo (HF Spaces) &rarr;</a>
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <span class="card-tag">LLMs &bull; Kaggle Competition</span>
+              <h3>LLM Preference Classification Ensemble</h3>
+            </div>
+            <ul>
+              <li>Achieved <span class="metric-highlight">0.92885 public log loss (Rank #173)</span> by ensembling LoRA fine-tuned Gemma-2-9B-it and DeBERTa-v3-base [0.1.2].</li>
+              <li>Reduced position bias with response-swap Test-Time Augmentation (TTA) [0.1.2].</li>
+              <li>Optimized offline FP16 inference on 2x T4 GPUs using head+tail trimming and length-sorted batching [0.1.2].</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">LoRA / PEFT</span>
+              <span class="tag">Gemma-2-9B</span>
+              <span class="tag">DeBERTa-v3</span>
+              <span class="tag">FP16 Inference</span>
+              <span class="tag">PyTorch</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">Notebook / Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <span class="card-tag">Computer Vision &bull; OCR</span>
+              <h3>License Plate Detection &amp; Recognition</h3>
+            </div>
+            <ul>
+              <li>Benchmarked YOLOv8n/s/m on 433 images (80/10/10 split); YOLOv8s reached <span class="metric-highlight">0.928 mAP@50</span> and <span class="metric-highlight">0.620 mAP@50-95</span> at <span class="metric-highlight">~13 ms/image</span> (Tesla T4) [0.1.2].</li>
+              <li>Built an end-to-end detect-crop-read pipeline with bilateral filtering, Otsu thresholding, and EasyOCR [0.1.2].</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">YOLOv8</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">EasyOCR</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <span class="card-tag">Data Engineering &bull; FinTech Analytics</span>
+              <h3>Mutual Fund ETL Pipeline &amp; Risk Recommender</h3>
+            </div>
+            <ul>
+              <li>Built a Python ETL pipeline ingesting <span class="metric-highlight">87,000+ rows</span> from 10 datasets and live mfapi.in NAV feeds (40 schemes, 10 AMCs) into an 8-table SQLite star schema [0.1.2].</li>
+              <li>Computed CAGR, Sharpe, Sortino, Alpha/Beta vs. Nifty 100, Max Drawdown, and 95% VaR to power a 0–100 fund scorecard and risk-based recommender [0.1.2].</li>
+              <li>Designed a 4-page Power BI dashboard tracking AUM, SIP trends, fund performance, and T30/B30 investors [0.1.2].</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Python ETL</span>
+              <span class="tag">SQLite Star Schema</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Quantitative Risk</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">Project Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS & IP -->
+    <section id="publications">
+      <h2>Publications &amp; Intellectual Property</h2>
+
+      <div class="pub-item">
+        <span class="pub-venue">IEEE WCAISR 2027 &bull; Accepted (Camera-Ready)</span>
+        <h3>KannaGuard: An End-to-End Real-Time Framework for Zero-Shot Toxicity Moderation in Kannada–English Social Streams</h3>
+        <p class="pub-meta"><strong>Rohini Niranjan Bidare</strong> &bull; Chandigarh University [0.1.2]</p>
+        <p style="font-size: 0.92rem; color: var(--muted);">
+          Designed real-time zero-shot moderation with threshold calibration (0.98) and INT8 quantization,
+          achieving <strong>14.2 ms latency</strong> and <strong>71.8% less manual audit work</strong> [0.1.2].
+        </p>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-venue">IEEE 5th ICONAT 2026 &bull; Accepted &bull; Govt. of India Copyright</span>
+        <h3>IndicBERTv2 for Kannada–English Code-Mixed Content Moderation: A Transformer-Based Approach to Hate Speech and Offensive Language Detection</h3>
+        <p class="pub-meta"><strong>Rohini Niranjan Bidare</strong>, Amruta Hingmire [0.1.2]</p>
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 0.65rem;">
+          Curated a 10,513-comment, 3-class corpus registered under <strong>Govt. of India Copyright LD-20260204974</strong>
+          (&kappa; = 0.931, hybrid human-LLM annotation) [0.1.2]. Achieved <strong>88.40% binary accuracy (0.9064 F1)</strong>,
+          0.7053 macro F1 (3-class), and 74.39% cross-dataset accuracy on DravidianCodeMix [0.1.2].
+        </p>
+        <!-- Replace # with your direct Kaggle Dataset URL -->
+        <a href="#" target="_blank" rel="noopener" style="color: var(--accent); font-size: 0.88rem; text-decoration: none; font-weight: 500;">
+          View Curated Dataset on Kaggle &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="timeline-item">
+        <div class="timeline-top">
+          <span class="timeline-title">Data Analyst Intern</span>
+          <span class="timeline-date">Nov 2026 – Present</span>
+        </div>
+        <div class="timeline-org">Bluestock FinTech Pvt. Ltd. &bull; Pune (Remote) [0.1.2]</div>
+        <ul>
+          <li>Built a Python ETL pipeline ingesting 87,000+ rows from 10 datasets and live mfapi.in NAV feeds (40 schemes, 10 AMCs) into an 8-table SQLite star schema [0.1.2].</li>
+          <li>Computed CAGR, Sharpe, Sortino, Alpha/Beta vs. Nifty 100, Max Drawdown, and 95% VaR for a 0–100 fund scorecard and risk-based recommender [0.1.2].</li>
+          <li>Designed a 4-page Power BI dashboard tracking AUM, SIP trends, fund performance, and T30/B30 investors [0.1.2].</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-top">
+          <span class="timeline-title">AI/ML Engineer Trainee</span>
+          <span class="timeline-date">Sep 2024 – Feb 2025</span>
+        </div>
+        <div class="timeline-org">Rooman Technologies &bull; Belagavi [0.1.2]</div>
+        <ul>
+          <li>Built regression, classification, and clustering models with Scikit-learn and XGBoost, covering preprocessing, feature engineering, hyperparameter tuning, and evaluation (accuracy, precision, recall, F1) [0.1.2].</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-top">
+          <span class="timeline-title">Data Analysis Trainee</span>
+          <span class="timeline-date">Oct 2023 – Nov 2023</span>
+        </div>
+        <div class="timeline-org">SyberBES &bull; Belagavi [0.1.2]</div>
+        <ul>
+          <li>Cleaned datasets with Pandas and NumPy, ran exploratory data analysis (EDA) to uncover anomalies and trends, and visualized findings in Matplotlib [0.1.2].</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+
+      <div class="skill-group">
+        <strong>Programming</strong>
+        <div class="tags">
+          <span class="tag">Python (DSA)</span>
+          <span class="tag">SQL (SQLite)</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <strong>GenAI &amp; NLP</strong>
+        <div class="tags">
+          <span class="tag">LLMs</span>
+          <span class="tag">Transformer Fine-Tuning</span>
+          <span class="tag">LoRA / PEFT</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Sentiment &amp; Toxicity Classification</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <strong>ML &amp; Deep Learning</strong>
+        <div class="tags">
+          <span class="tag">Supervised &amp; Unsupervised Learning</span>
+          <span class="tag">Feature Engineering</span>
+          <span class="tag">Model Optimization</span>
+          <span class="tag">INT8 Quantization</span>
+          <span class="tag">CNN / RNN / LSTM / GRU</span>
+          <span class="tag">Transformers</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <strong>Libraries &amp; Frameworks</strong>
+        <div class="tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Hugging Face Transformers</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">XGBoost</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">SciPy</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">YOLOv8</span>
+          <span class="tag">EasyOCR</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <strong>Analytics &amp; Tools</strong>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">REST APIs (YouTube Data API v3)</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="timeline-item">
+        <div class="timeline-top">
+          <span class="timeline-title">M.Tech, Computer Science (Artificial Intelligence)</span>
+          <span class="timeline-date">Aug 2025 – Jun 2027</span>
+        </div>
+        <div class="timeline-org">Pimpri Chinchwad University, Pune &bull; CGPA: 8.7 (1st Year) [0.1.2]</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-top">
+          <span class="timeline-title">B.E., Artificial Intelligence &amp; Data Science</span>
+          <span class="timeline-date">Dec 2021 – Jun 2025</span>
+        </div>
+        <div class="timeline-org">S. G. Balekundri Institute of Technology, Belagavi &bull; CGPA: 8.03 [0.1.2]</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p style="color: var(--muted); margin-bottom: 1.25rem;">
+        Based in Pune, Maharashtra, India &bull; Open to AI/ML Engineer, Applied Scientist, and Data Science roles [0.1.2].
+      </p>
+      <div class="cta-group">
+        <a href="mailto:bidarerohini14@gmail.com" class="btn btn-primary">bidarerohini14@gmail.com</a>
+        <a href="tel:+918431916684" class="btn">+91 84319 16684</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Rohini Niranjan Bidare &bull; Built for GitHub Pages
+    </div>
+  </footer>
+
+</body>
+</html>
 
